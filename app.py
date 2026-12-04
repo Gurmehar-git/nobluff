@@ -11,7 +11,8 @@ HERE = Path(__file__).parent
 REPORTS = HERE / "site" / "recordings"
 CASES = frozenset({"unicode", "contradicted", "inconclusive"})
 
-app = FastAPI(title="NoBluff Demo")
+# Use Vercel’s runtime logging without FastAPI’s duplicate OpenTelemetry hooks.
+app = FastAPI(title="NoBluff Demo", telemetry={"logs": False})
 
 
 def report_file(case: str, extension: str) -> Path:
